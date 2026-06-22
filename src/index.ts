@@ -1,10 +1,12 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { extname, resolve } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
+import { access, readFile } from "node:fs/promises";
+import { constants as fsConstants } from "node:fs";
 
 const SERVER_NAME = "llm-vision-mcp";
 const SERVER_VERSION = "0.1.0";
@@ -274,19 +276,20 @@ async function normalizeImageSource(source: string): Promise<string> {
 
 async function fileToDataUrl(path: string): Promise<string> {
   const absolutePath = resolve(expandHome(path));
-  const file = Bun.file(absolutePath);
-  if (!(await file.exists())) {
+  try {
+    await access(absolutePath, fsConstants.R_OK);
+  } catch {
     throw new Error(`Image file not found: ${absolutePath}`);
   }
 
-  const mimeType = file.type || mimeTypeFromPath(absolutePath);
+  const mimeType = mimeTypeFromPath(absolutePath);
   if (!isSupportedImageMimeType(mimeType)) {
     throw new Error(
       `Unsupported image type "${mimeType}" for ${absolutePath}. Supported types: image/jpeg, image/png, image/webp, image/gif.`
     );
   }
 
-  const bytes = Buffer.from(await file.arrayBuffer());
+  const bytes = await readFile(absolutePath);
   return `data:${mimeType};base64,${bytes.toString("base64")}`;
 }
 
@@ -332,7 +335,7 @@ function textResult(text: string) {
 }
 
 function env(name: string, fallback = ""): string {
-  return Bun.env[name] ?? fallback;
+  return process.env[name] ?? fallback;
 }
 
 function parseDetail(value: string): Detail {

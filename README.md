@@ -1,6 +1,6 @@
 # llm-vision-mcp
 
-A Bun + TypeScript MCP server that gives text-only LLMs image understanding through StepFun vision models.
+A TypeScript MCP server that gives text-only LLMs image understanding through StepFun vision models.
 
 This is useful when the primary model, such as GLM5.2 or DeepSeek V4, does not support image input. The model can call these MCP tools, receive text or structured visual analysis, then continue reasoning with the result.
 
@@ -17,11 +17,11 @@ This is useful when the primary model, such as GLM5.2 or DeepSeek V4, does not s
 ## Setup
 
 ```bash
-bun install
+npm install
 cp .env.example .env
 ```
 
-Set `STEPFUN_API_KEY` in the MCP client environment. Bun can load `.env` from the server working directory, but injecting env vars through the MCP client config is usually more explicit and reliable.
+Set `STEPFUN_API_KEY` in the MCP client environment. Injecting env vars through the MCP client config is usually the most explicit and reliable setup.
 
 Required:
 
@@ -68,7 +68,8 @@ For backward compatibility, `STEPFUN_USE_STEP_PLAN=true` also enables Step Plan 
 ## Run
 
 ```bash
-bun run start
+npm run build
+npm run start
 ```
 
 ## Run With npx
@@ -79,13 +80,7 @@ After this package is published to npm:
 npx -y llm-vision-mcp
 ```
 
-Before npm publishing, you can run it directly from GitHub:
-
-```bash
-npx -y github:shaoyun/llm-vision-mcp
-```
-
-This package uses a Bun shebang, so `bun` must be installed and available on `PATH`.
+The published package runs on Node.js and does not require Bun on the user's machine.
 
 ## MCP Client Config
 
@@ -95,26 +90,8 @@ Example:
 {
   "mcpServers": {
     "llm-vision-mcp": {
-      "command": "bun",
-      "args": ["run", "/Users/shaoyun/workdir/llm-vision-mcp/src/index.ts"],
-      "env": {
-        "STEPFUN_API_KEY": "your_stepfun_api_key",
-        "STEPFUN_API_MODE": "step_plan",
-        "STEPFUN_DEFAULT_DETAIL": "high"
-      }
-    }
-  }
-}
-```
-
-GitHub package example before npm publishing:
-
-```json
-{
-  "mcpServers": {
-    "llm-vision-mcp": {
-      "command": "npx",
-      "args": ["-y", "github:shaoyun/llm-vision-mcp"],
+      "command": "node",
+      "args": ["/Users/shaoyun/workdir/llm-vision-mcp/dist/index.js"],
       "env": {
         "STEPFUN_API_KEY": "your_stepfun_api_key",
         "STEPFUN_API_MODE": "step_plan",
