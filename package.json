@@ -1,0 +1,52 @@
+{
+  "name": "llm-vision-mcp",
+  "version": "0.1.0",
+  "description": "A Bun TypeScript MCP server that gives text-only LLMs image understanding through StepFun vision models.",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "bun@1.3.9",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/shaoyun/llm-vision-mcp.git"
+  },
+  "homepage": "https://github.com/shaoyun/llm-vision-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/shaoyun/llm-vision-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vision",
+    "stepfun",
+    "multimodal",
+    "bun"
+  ],
+  "bin": {
+    "llm-vision-mcp": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun --watch src/index.ts",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}
