@@ -22,7 +22,7 @@
     "bun"
   ],
   "bin": {
-    "llm-vision-mcp": "./src/index.ts"
+    "llm-vision-mcp": "src/index.ts"
   },
   "files": [
     "src",
